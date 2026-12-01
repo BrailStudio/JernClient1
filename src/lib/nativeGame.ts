@@ -1,0 +1,10 @@
+export const NATIVE_GAME_VERSION = 'native'
+export const NATIVE_LOADER = 'custom'
+
+export const NATIVE_NEEDS_JERN = 'Эта игра запускается только с аккаунтом Jern: войди в Jern и нажми «Играть» ещё раз'
+
+type Build = { version?: string | null; loader?: string | null }
+
+/** A catalogue game that is not Minecraft: no Minecraft version, loader, servers or mods apply to it. */
+export const isNativeGame = (p: Build | null | undefined): boolean =>
+  !!p && p.version === NATIVE_GAME_VERSION && p.loader === NATIVE_LOADER
